@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prank Cinta Pink</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff0f5;
+      border-radius: 24px;
+      padding: 24px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    h2 { text-align: center; color: #ff4f9a; }
+    .step { display: none; }
+    .step.active { display: block; }
+    label { font-weight: bold; color: #cc2b75; }
+    input { width: 100%; padding: 10px; border-radius: 12px; border: 2px solid #ff9acb; margin-top: 6px; }
+    button { margin-top: 14px; padding: 10px 16px; border: none; border-radius: 20px; cursor: pointer; font-size: 16px; }
+    .btn { background: #ff69b4; color: white; }
+    .result { margin-top: 10px; font-size: 18px; }
+    .center { text-align: center; }
+    .btn-yes { background: #ff1493; color: white; transition: transform 0.2s; }
+    .btn-no { background: #ddd; transition: transform 0.2s; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>💗 Tes Kejujuran Cinta 💗</h2>
+
+    <div class="step active" id="step1">
+      <label>1. Siapa namamu?</label>
+      <input type="text" id="q1" />
+      <button class="btn" onclick="step1()">Lanjut</button>
+      <div id="r1" class="result"></div>
+    </div>
+
+    <div class="step" id="step2">
+      <label>2. Siapa orang yang paling kamu sayang?</label>
+      <input type="text" id="q2" />
+      <button class="btn" onclick="step2()">Lanjut</button>
+      <div id="r2" class="result"></div>
+    </div>
+
+    <div class="step" id="step3">
+      <label>3. Tanggal berapa kamu jadian dengannya?</label>
+      <input type="text" placeholder="18 Maret 2025" id="q3" />
+      <button class="btn" onclick="step3()">Lanjut</button>
+      <div id="r3" class="result"></div>
+    </div>
+
+    <div class="step center" id="step4">
+      <label>4. Apakah mau lanjut?</label><br />
+      <button id="yes" class="btn-yes" onclick="step4()">Iya</button>
+      <button id="no" class="btn-no">Tidak</button>
+    </div>
+
+    <div class="step center" id="step5">
+      <h3>💌 Surat Terakhir 💌</h3>
+      <p>Buka ini pelan-pelan ya...</p>
+      <embed src="LOVE LETTER FOR MY LOVE.pdf" type="application/pdf" width="100%" height="400px" />
+    </div>
+  </div>
+
+  <script>
+    function show(next) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById(next).classList.add('active');
+    }
+
+    function step1() {
+      const v = q1.value.trim();
+      if (v === 'Maliya Putri') show('step2');
+      else r1.innerHTML = '😜 Salah~';
+    }
+
+    function step2() {
+      const v = q2.value.trim();
+      if (v === 'Muhammad Shiddiq Harya') show('step3');
+      else r2.innerHTML = '😏 Kok bisa lupa~';
+    }
+
+    function step3() {
+      const v = q3.value.trim();
+      if (v === '18 Maret 2025') show('step4');
+      else r3.innerHTML = '😅 Salah tanggal~';
+    }
+
+    function step4() {
+      show('step5');
+    }
+
+    let scaleYes = 1, scaleNo = 1;
+    no.onclick = () => {
+      scaleNo -= 0.1; scaleYes += 0.1;
+      no.style.transform = `scale(${scaleNo})`;
+      yes.style.transform = `scale(${scaleYes})`;
+    }
+  </script>
+</body>
+</html>
